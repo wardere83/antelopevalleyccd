@@ -1475,12 +1475,12 @@
 
       <!-- BUDGET -->
       <div id="section-budget" class="section">
-        <div class="page-header"><h2 data-i18n="budget_title">Budget Breakdown</h2><p data-i18n="budget_sub">Total award $100,000 split across two budget years. Indirect line ($5,000) is 5% of direct costs ($95,000).</p></div>
+        <div class="page-header"><h2 data-i18n="budget_title">Budget Breakdown</h2><p data-i18n="budget_sub">Total award $100,000 split across two budget years. Indirect line ($5,000) is 5% of the total award; direct costs are $95,000.</p></div>
 
         <div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
           <div class="kpi-card"><div class="kpi-accent-bar blue"></div><div class="kpi-label">Total Award</div><div class="kpi-value blue" id="kpi-total-award">$100,000</div><div class="kpi-sub">Tier 2 award</div></div>
           <div class="kpi-card"><div class="kpi-accent-bar medium-blue"></div><div class="kpi-label">Direct Costs</div><div class="kpi-value medium-blue" id="kpi-direct">$95,000</div><div class="kpi-sub" id="kpi-direct-sub">95% of total</div></div>
-          <div class="kpi-card"><div class="kpi-accent-bar gold"></div><div class="kpi-label">Indirect (7000)</div><div class="kpi-value gold" id="kpi-indirect">$5,000</div><div class="kpi-sub" id="kpi-indirect-sub">5% of direct</div></div>
+          <div class="kpi-card"><div class="kpi-accent-bar gold"></div><div class="kpi-label">Indirect (7000)</div><div class="kpi-value gold" id="kpi-indirect">$5,000</div><div class="kpi-sub" id="kpi-indirect-sub">5% of total</div></div>
           <div class="kpi-card"><div class="kpi-accent-bar grey"></div><div class="kpi-label">Y1 / Y2 Split</div><div class="kpi-value grey" id="kpi-split">60% / 40%</div><div class="kpi-sub" id="kpi-split-sub">$60,000 / $40,000</div></div>
         </div>
 
@@ -2950,7 +2950,7 @@ function renderBudgetKPIs() {
   set('kpi-direct', fmt(direct));
   set('kpi-direct-sub', `${pct(direct, total)}% of budget`);
   set('kpi-indirect', fmt(indirect));
-  set('kpi-indirect-sub', `${pct(indirect, direct)}% of direct`);
+  set('kpi-indirect-sub', `${pct(indirect, total)}% of total`);
   set('kpi-split', `${pct(y1, total)}% / ${pct(y2, total)}%`);
   set('kpi-split-sub', `${fmt(y1)} / ${fmt(y2)}`);
 }
